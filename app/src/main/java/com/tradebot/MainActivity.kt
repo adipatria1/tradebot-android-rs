@@ -1,4 +1,4 @@
-package com.adipatria.tradebotrs
+package com.tradebot
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -33,7 +33,7 @@ import java.net.URL
 
 class MainActivity : AppCompatActivity() {
     companion object {
-        private const val PREFS_NAME = "tradebot_rs_prefs"
+        private const val PREFS_NAME = "tradebot_prefs"
         private const val KEY_CONN_MODE = "conn_mode"
         private const val KEY_REMOTE_URL = "remote_url"
         private const val LOCAL_URL = "http://127.0.0.1:5000/"
@@ -142,7 +142,7 @@ class MainActivity : AppCompatActivity() {
             setPadding(pad, pad, pad, pad)
         }
         val rg = RadioGroup(this)
-        val rbLocal = RadioButton(this).apply { text = "Server Lokal HP (Rust Engine)"; id = 1001 }
+        val rbLocal = RadioButton(this).apply { text = "Server Lokal HP (TradeBot)"; id = 1001 }
         val rbRemote = RadioButton(this).apply { text = "Remote Server (PC / VPS)"; id = 1002 }
         rg.addView(rbLocal)
         rg.addView(rbRemote)
@@ -236,7 +236,7 @@ class MainActivity : AppCompatActivity() {
                 val upnlStr = acc?.optString("upnl_str", "$0.00") ?: "$0.00"
                 val intent = Intent(this@MainActivity, RustBotService::class.java).apply {
                     action = RustBotService.ACTION_UPDATE_STATUS
-                    putExtra(RustBotService.EXTRA_TITLE, "TradeBot Rust [$env · $st]")
+                    putExtra(RustBotService.EXTRA_TITLE, "TradeBot [$env · $st]")
                     putExtra(RustBotService.EXTRA_TEXT, "Sesi: $pnlStr | uPnL: $upnlStr")
                 }
                 startService(intent)

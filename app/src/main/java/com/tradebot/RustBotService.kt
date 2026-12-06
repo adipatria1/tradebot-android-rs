@@ -1,4 +1,4 @@
-package com.adipatria.tradebotrs
+package com.tradebot
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -17,9 +17,9 @@ import java.io.FileOutputStream
 
 class RustBotService : Service() {
     companion object {
-        const val CHANNEL_ID = "tradebot_rust_engine"
+        const val CHANNEL_ID = "tradebot_engine"
         const val NOTIF_ID = 1001
-        const val ACTION_UPDATE_STATUS = "com.adipatria.tradebotrs.UPDATE_STATUS"
+        const val ACTION_UPDATE_STATUS = "com.tradebot.UPDATE_STATUS"
         const val EXTRA_TITLE = "title"
         const val EXTRA_TEXT = "text"
 
@@ -37,7 +37,7 @@ class RustBotService : Service() {
     override fun onCreate() {
         super.onCreate()
         createChannel()
-        val notif = buildNotification("TradeBot Rust", "Memulai engine Rust lokal di port 5000...")
+        val notif = buildNotification("TradeBot", "Memulai engine lokal di port 5000...")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         } else {
@@ -49,7 +49,7 @@ class RustBotService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_UPDATE_STATUS) {
-            val title = intent.getStringExtra(EXTRA_TITLE) ?: "TradeBot Rust"
+            val title = intent.getStringExtra(EXTRA_TITLE) ?: "TradeBot"
             val text = intent.getStringExtra(EXTRA_TEXT) ?: "Berjalan di port 5000"
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.notify(NOTIF_ID, buildNotification(title, text))
@@ -74,7 +74,7 @@ class RustBotService : Service() {
     private fun acquireWakeLock() {
         try {
             val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
-            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "TradeBotRs::EngineWakeLock").apply {
+            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "TradeBot::EngineWakeLock").apply {
                 setReferenceCounted(false)
                 acquire()
             }
@@ -111,7 +111,7 @@ class RustBotService : Service() {
                     }
                     val code = p.waitFor()
                     if (!isEngineRunning || Thread.currentThread().isInterrupted) break
-                    updateNotif("TradeBot Rust", "Engine restart otomatis (exit $code)...")
+                    updateNotif("TradeBot", "Engine restart otomatis (exit $code)...")
                     Thread.sleep(1500)
                 }
             } catch (_: InterruptedException) {
@@ -175,7 +175,7 @@ class RustBotService : Service() {
 
     private fun createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val ch = NotificationChannel(CHANNEL_ID, "TradeBot Rust Engine", NotificationManager.IMPORTANCE_LOW)
+            val ch = NotificationChannel(CHANNEL_ID, "TradeBot Engine", NotificationManager.IMPORTANCE_LOW)
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.createNotificationChannel(ch)
         }

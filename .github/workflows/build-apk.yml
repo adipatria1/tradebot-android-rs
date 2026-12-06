@@ -1,4 +1,4 @@
-name: Build TradeBot Rust Android APK
+name: Build TradeBot Android APK
 
 on:
   push:
@@ -89,18 +89,18 @@ jobs:
           gradle assembleRelease --no-daemon
           rm -f app/release.p12
           mkdir -p dist
-          cp app/build/outputs/apk/release/*.apk dist/TradeBot-Rust.apk
+          cp app/build/outputs/apk/release/*.apk dist/TradeBot.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TradeBot-Rust-APK
-          path: dist/TradeBot-Rust.apk
+          name: TradeBot-APK
+          path: dist/TradeBot.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: TradeBot Rust v1.0.${{ github.run_number }}
-          files: dist/TradeBot-Rust.apk
+          name: TradeBot v1.0.${{ github.run_number }}
+          files: dist/TradeBot.apk
           generate_release_notes: true

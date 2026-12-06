@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.adipatria.tradebotrs"
+    namespace = "com.tradebot"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.adipatria.tradebotrs"
+        applicationId = "com.tradebot"
         minSdk = 26
         targetSdk = 34
         versionCode = System.getenv("CI_VERSION_CODE")?.toIntOrNull() ?: 1
@@ -26,7 +26,7 @@ android {
                 storeFile = ksFile
                 storeType = "PKCS12"
                 storePassword = System.getenv("RELEASE_STORE_PASS")
-                keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: "tradebotrs"
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: "tradebot"
                 keyPassword = System.getenv("RELEASE_KEY_PASS") ?: System.getenv("RELEASE_STORE_PASS")
             }
         }

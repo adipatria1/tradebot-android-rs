@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TradeBotRs"
+rootProject.name = "TradeBot"
 include(":app")
