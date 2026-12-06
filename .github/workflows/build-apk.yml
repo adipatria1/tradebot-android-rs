@@ -76,8 +76,18 @@ jobs:
           gradle-version: "8.9"
 
       - name: Build Android APK
+        env:
+          CI_VERSION_CODE: ${{ github.run_number }}
+          CI_VERSION_NAME: 1.0.${{ github.run_number }}
+          RELEASE_STORE_PASS: ${{ secrets.RELEASE_STORE_PASS }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASS: ${{ secrets.RELEASE_KEY_PASS }}
         run: |
+          if [ -n "${{ secrets.RELEASE_KEYSTORE_B64 }}" ]; then
+            echo "${{ secrets.RELEASE_KEYSTORE_B64 }}" | base64 -d > app/release.p12
+          fi
           gradle assembleRelease --no-daemon
+          rm -f app/release.p12
           mkdir -p dist
           cp app/build/outputs/apk/release/*.apk dist/TradeBot-Rust.apk
 

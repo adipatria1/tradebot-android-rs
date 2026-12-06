@@ -11,18 +11,31 @@ android {
         applicationId = "com.adipatria.tradebotrs"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = System.getenv("CI_VERSION_CODE")?.toIntOrNull() ?: 1
+        versionName = System.getenv("CI_VERSION_NAME") ?: "1.0.0"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
     }
 
+    signingConfigs {
+        val ksFile = file("release.p12")
+        if (ksFile.exists() && !System.getenv("RELEASE_STORE_PASS").isNullOrEmpty()) {
+            create("release") {
+                storeFile = ksFile
+                storeType = "PKCS12"
+                storePassword = System.getenv("RELEASE_STORE_PASS")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: "tradebotrs"
+                keyPassword = System.getenv("RELEASE_KEY_PASS") ?: System.getenv("RELEASE_STORE_PASS")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
         debug {
             applicationIdSuffix = ".debug"
