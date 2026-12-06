@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.TradeBotRs" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#120624</item>
+        <item name="android:navigationBarColor">#120624</item>
+    </style>
+</resources>

@@ -1,0 +1,11 @@
+.gradle/
+/build/
+/app/build/
+/app/src/main/jniLibs/
+/app/src/main/assets/vstep_assets/
+local.properties
+*.iml
+.idea/
+.DS_Store
+*.keystore
+*.jks
